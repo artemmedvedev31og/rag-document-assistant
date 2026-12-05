@@ -69,7 +69,7 @@ public class DocumentUploadService {
     }
 
     private String generateFileName(String extension){
-        return UUID.randomUUID().toString() + "." + extension;
+        return UUID.randomUUID() + "." + extension;
     }
 
     private Path saveFile(MultipartFile file, Path directory, String storedFilename) throws IOException {
