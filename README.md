@@ -29,12 +29,9 @@ The application follows a Retrieval-Augmented Generation (RAG) pipeline:
 | Java | Primary programming language |
 | Spring Boot | Backend development and REST API |
 | Spring AI | Integration with AI models and RAG components |
-| PostgreSQL | Relational database |
 | pgvector | Vector storage and similarity search |
 | Apache Tika | Text extraction from documents |
 | Maven | Dependency management and build automation |
-| Docker | Containerization and environment setup |
-| HTML, CSS, JavaScript | Frontend development |
 
 ## Architecture
 
