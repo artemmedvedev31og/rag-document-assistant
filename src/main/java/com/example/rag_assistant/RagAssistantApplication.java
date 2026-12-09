@@ -8,6 +8,6 @@ public class RagAssistantApplication {
 
 	public static void main(String[] args) {
         SpringApplication.run(RagAssistantApplication.class, args);
-	}
+    }
 
 }
