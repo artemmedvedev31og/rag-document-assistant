@@ -15,7 +15,7 @@ import java.util.List;
 @Service
 public class DocumentParserService {
 
-    public static List<Document> extractDocuments(Path path) throws IOException {
+    public List<Document> extractDocuments(Path path) throws IOException {
 
         if (path == null || !Files.isRegularFile(path) || !Files.isReadable(path)) {
             throw new IllegalArgumentException("File does not exist or cannot be read");
