@@ -16,7 +16,7 @@ import java.util.UUID;
 public class DocumentUploadService {
 
     private static final long MAX_FILE_SIZE = 1024 * 1024 * 10;
-    private static final Set<String> EXTENSIONS = Set.of("pdf", "txt");
+    private static final Set<String> EXTENSIONS = Set.of("pdf", "txt", "docx");
 
     public StoredFile upload(MultipartFile file) throws IOException {
         validateFile(file);
