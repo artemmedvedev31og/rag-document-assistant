@@ -26,9 +26,6 @@ public class DocumentChunkingService {
 
         List<Document> chunks = splitter.apply(documents);
 
-        for(int i = 0; i < chunks.size(); i++){
-            chunks.get(i).getMetadata().put("chunkIndex", i);
-        }
 
         return chunks;
     }

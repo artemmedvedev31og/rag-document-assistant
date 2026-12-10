@@ -1,7 +1,9 @@
 package com.example.rag_assistant.controllers;
 
+import com.example.rag_assistant.dto.IngestionResponse;
 import com.example.rag_assistant.dto.StoredFile;
 import com.example.rag_assistant.dto.UploadResponse;
+import com.example.rag_assistant.services.DocumentIngestionService;
 import com.example.rag_assistant.services.DocumentUploadService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -15,19 +17,18 @@ import java.io.IOException;
 @RequestMapping("/api/documents")
 public class DocumentController {
 
-    private final DocumentUploadService documentUploadService;
+    private final DocumentIngestionService documentIngestionService;
 
     @Autowired
-    public DocumentController(DocumentUploadService documentUploadService){
-        this.documentUploadService = documentUploadService;
+    public DocumentController(DocumentIngestionService documentIngestionService){
+        this.documentIngestionService = documentIngestionService;
     };
 
     @PostMapping("/upload")
     public ResponseEntity uploadFile(@RequestParam("file") MultipartFile file) throws IOException {
-        StoredFile uploadedFile = documentUploadService.upload(file);
-        UploadResponse uploadResponse = new UploadResponse(uploadedFile.originalFileName(), "uploaded");
+        IngestionResponse uploadedFile = documentIngestionService.ingest(file);
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(uploadResponse);
+        return ResponseEntity.status(HttpStatus.CREATED).body(uploadedFile);
     }
 
 }
